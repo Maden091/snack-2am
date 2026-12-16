@@ -17,13 +17,15 @@ Steps:
 1. Lay 8 saltine crackers flat on a plate or paper towel.
 2. Spread about 3/4 tsp creamy peanut butter onto each cracker.
 3. Top each with 1 drained pickled jalapeno slice.
-4. Eat immediately while the crackers are still crisp (about 2 minutes total, no cooking)."""
+4. Eat immediately while crisp (~2 minutes, no cooking)."""
 
 
 def validate_entry() -> None:
-    """Ensure ENTRY is non-empty and names all three ingredients."""
+    """Ensure ENTRY is non-empty, structured, and names three distinct ingredients."""
     assert len(INGREDIENTS) == 3, "Expected exactly 3 ingredients"
+    assert len({i.lower() for i in INGREDIENTS}) == 3, "Ingredients must be distinct"
     assert ENTRY.strip(), "ENTRY must be non-empty"
+    assert "Ingredients:" in ENTRY and "Steps:" in ENTRY, "ENTRY missing required sections"
     entry_lower = ENTRY.lower()
     for ingredient in INGREDIENTS:
         assert ingredient.strip(), "Ingredient name must be non-empty"
